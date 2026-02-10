@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Profile System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @font-face {
+            font-family: 'Segoe UI';
+            src: local('Segoe UI'), local('SegoeUI');
+        }
+        :root {
+            --theme-color: #dc0018;
+            --border-color: #bdbdbd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+            background-color: white;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .text-theme { color: var(--theme-color); }
+        .bg-theme { background-color: var(--theme-color); }
+        .border-theme { border-color: var(--theme-color); }
+
+        .section-box {
+            border: 1px solid #e5e7eb;
+            height: 140px;
+            overflow-y: auto;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            background: white;
+            position: relative;
+        }
+
+        /* Visible Scrollbars */
+        .scrollbar-visible::-webkit-scrollbar {
+            width: 8px;
+            display: block;
+        }
+        .scrollbar-visible::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .scrollbar-visible::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+        .scrollbar-visible {
+            scrollbar-width: thin;
+            scrollbar-color: #ccc #f1f1f1;
+        }
+
+        .footer-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #808080;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .footer-icon:hover {
+            background-color: #666;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--theme-color);
+            text-decoration: none;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 12px;
+        }
+        .sidebar-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Enterprise Standard Tooltip Styling */
+        .custom-tooltip-container {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 8px;
+            z-index: 10000;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+        }
+
+        .custom-tooltip-container.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-2px);
+        }
+
+        .custom-tooltip-box {
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            max-width: 220px;
+            width: max-content;
+            white-space: normal;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            line-height: 1.4;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Tooltip Arrow */
+        .custom-tooltip-box::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        input[type="checkbox"], input[type="radio"] {
+            accent-color: var(--theme-color);
+        }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-dom": "https://esm.sh/react-dom@^19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "react/": "https://esm.sh/react@^19.2.3/"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
